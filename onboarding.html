@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup - AI Browsing Analytics</title>
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <style>
+    html.dark-mode-init {
+      background: #121212 !important;
+      min-height: 100vh !important;
+    }
+
+    html.dark-mode-init body {
+      background: #121212 !important;
+      color: #e0e0e0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      min-height: 100vh !important;
+    }
+
+    html.dark-mode-init * {
+      transition: none !important;
+      animation-duration: 0s !important;
+    }
+
+    html.dark-mode-init .onboarding-card-new {
+      background: #1e1e1e !important;
+      border-color: #2d2d2d !important;
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="onboarding-body-new">
+  <div class="onboarding-container-new">
+    <div class="onboarding-header">
+      <div class="ai-logo-header">
+        <div class="ai-logo__icon">
+          <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <!-- BG circle -->
+            <circle cx="16" cy="16" r="16" fill="#0F1117"/>
+            <!-- Eye arcs -->
+            <path class="eye-arc eye-arc--top" d="M4 16 Q16 7 28 16"
+              fill="none" stroke="#6C63FF" stroke-width="2.2" stroke-linecap="round"/>
+            <path class="eye-arc eye-arc--bot" d="M4 16 Q16 25 28 16"
+              fill="none" stroke="#6C63FF" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Iris -->
+            <circle class="iris-ring idle" cx="16" cy="16" r="5.5"
+              fill="none" stroke="#6C63FF" stroke-width="1.8"/>
+            <!-- Pupil -->
+            <circle class="pupil" cx="16" cy="16" r="2.5" fill="#6C63FF"/>
+            <!-- Spark lines -->
+            <g class="sparks-lines">
+              <line class="spark-line" x1="16" y1="13.5" x2="16" y2="11" stroke="#00E5FF" stroke-width="1.2" stroke-linecap="round"/>
+              <line class="spark-line" x1="18.2" y1="14.2" x2="20.4" y2="12" stroke="#00E5FF" stroke-width="1.2" stroke-linecap="round"/>
+              <line class="spark-line" x1="18.5" y1="16" x2="21" y2="16" stroke="#00E5FF" stroke-width="1.2" stroke-linecap="round"/>
+              <line class="spark-line" x1="13.8" y1="14.2" x2="11.6" y2="12" stroke="#00E5FF" stroke-width="1.2" stroke-linecap="round"/>
+              <line class="spark-line" x1="13.5" y1="16" x2="11" y2="16" stroke="#00E5FF" stroke-width="1.2" stroke-linecap="round"/>
+            </g>
+            <!-- Spark dots -->
+            <g class="sparks-dots">
+              <circle class="spark-dot idle" cx="16" cy="10.5" r="0.9" fill="#00E5FF"/>
+              <circle class="spark-dot idle" cx="21" cy="11.5" r="0.9" fill="#00E5FF"/>
+              <circle class="spark-dot idle" cx="21.5" cy="16" r="0.9" fill="#00E5FF"/>
+              <circle class="spark-dot idle" cx="11" cy="11.5" r="0.9" fill="#00E5FF"/>
+              <circle class="spark-dot idle" cx="10.5" cy="16" r="0.9" fill="#00E5FF"/>
+            </g>
+          </svg>
+        </div>
+        <h1>AI browsing analytics</h1>
+      </div>
+      <p class="onboarding-subtitle">Connect your AI provider to get smart insights into your browsing habits.</p>
+    </div>
+
+    <div class="onboarding-card-new">
+      <!-- Step 1: Choose Provider -->
+      <div class="setup-step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h2>Choose your AI provider</h2>
+          <p class="step-description">Your key stays in your browser — never shared.</p>
+          
+          <div class="provider-grid">
+            <button class="provider-btn" data-provider="google">
+              <div class="provider-icon google-icon">
+                <img src="icons/google-logo.svg" alt="Google Gemini">
+              </div>
+              <span>Gemini</span>
+            </button>
+            <button class="provider-btn" data-provider="openrouter">
+              <div class="provider-icon openrouter-icon">
+                <img src="icons/openrouter-logo.svg" alt="OpenRouter">
+              </div>
+              <span>OpenRouter</span>
+            </button>
+            <button class="provider-btn" data-provider="openai">
+              <div class="provider-icon openai-icon">
+                <img src="icons/openai-logo.svg" alt="OpenAI">
+              </div>
+              <span>OpenAI</span>
+            </button>
+            <button class="provider-btn" data-provider="anthropic">
+              <div class="provider-icon anthropic-icon">
+                <img src="icons/anthropic-logo.svg" alt="Anthropic">
+              </div>
+              <span>Anthropic</span>
+            </button>
+            <button class="provider-btn" data-provider="groq">
+              <div class="provider-icon groq-icon">
+                <span style="font-size: 24px; font-weight: bold; color: #f55036;">⚡</span>
+              </div>
+              <span>Groq</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Enter API Key -->
+      <div class="setup-step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h2>Enter your API key</h2>
+          
+          <div class="api-key-input-wrapper">
+            <input type="password" id="apiKey" class="api-input-new" placeholder="sk-••••••••••••••••">
+            <button id="toggleKey" class="show-btn">Show</button>
+          </div>
+
+          <div class="security-badges">
+            <span class="security-badge">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 1l5 2v4.5c0 3.5-2.5 6.5-5 7.5-2.5-1-5-4-5-7.5V3l5-2z"/>
+              </svg>
+              Encrypted locally
+            </span>
+            <span class="security-badge">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.5l-4 4-2-2 1-1 1 1 3-3 1 1z"/>
+              </svg>
+              Never logged
+            </span>
+            <span class="security-badge">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M3 3h10v10H3V3zm2 2v6h6V5H5z"/>
+              </svg>
+              Isolated storage
+            </span>
+          </div>
+
+          <button id="saveBtn" class="continue-btn">Continue →</button>
+        </div>
+      </div>
+
+      <div id="message" class="message-new"></div>
+    </div>
+
+    <!-- Categories Preview -->
+    <div class="categories-preview">
+      <h3>HOW ACTIVITY IS CATEGORISED</h3>
+      
+      <div class="categories-grid">
+        <div class="category-item">
+          <div class="category-dot productive"></div>
+          <div>
+            <div class="category-name">Productive</div>
+            <div class="category-desc">Work, coding, tools</div>
+          </div>
+        </div>
+        
+        <div class="category-item">
+          <div class="category-dot education"></div>
+          <div>
+            <div class="category-name">Education</div>
+            <div class="category-desc">Tutorials, courses</div>
+          </div>
+        </div>
+        
+        <div class="category-item">
+          <div class="category-dot entertainment"></div>
+          <div>
+            <div class="category-name">Entertainment</div>
+            <div class="category-desc">Videos, games, music</div>
+          </div>
+        </div>
+        
+        <div class="category-item">
+          <div class="category-dot social"></div>
+          <div>
+            <div class="category-name">Social</div>
+            <div class="category-desc">Forums, messaging</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="onboarding-footer">
+      <p>🔒 <strong>Privacy-first:</strong> All data stays on your device. Your API key is encrypted before storage.</p>
+    </div>
+  </div>
+
+  <input type="hidden" id="apiProvider" value="">
+  <script src="onboarding.js"></script>
+</body>
+</html>

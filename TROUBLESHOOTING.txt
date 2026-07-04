@@ -1,0 +1,121 @@
+🔍 TROUBLESHOOTING - Data Not Showing
+=====================================
+
+⚠️ UPDATING THE EXTENSION? YOUR DATA IS SAFE!
+==============================================
+When you update to a new version:
+✅ All your browsing history is PRESERVED
+✅ All categories are PRESERVED
+✅ All statistics are PRESERVED
+✅ Your API key is PRESERVED
+
+The extension uses browser.storage.local which is NOT deleted during updates!
+You will see a message in the console confirming your data was preserved.
+
+SYMPTOMS: Dashboard shows "0h 0m", no websites listed
+CAUSE: Extension not tracking OR data stored but not displayed
+
+STEP-BY-STEP DEBUG:
+===================
+
+1. CHECK BROWSER CONSOLE
+   ------------------------
+   a. Open ANY website (google.com, youtube.com, etc.)
+   b. Press Ctrl+Shift+J (Windows) or Cmd+Option+J (Mac)
+   c. Look for these logs:
+
+   GOOD LOGS (means it's working):
+   ✅ "Recorded visit: https://..."
+   📍 "Tab activated: 123"
+   📄 "Page title: ..."
+   💾 "Saving to date: 2026-06-26"
+   ✅ "SAVED: Title - 0s → 5s (+5s)"
+   🤖 "API Key found, calling AI..."
+   
+   BAD LOGS (means something is wrong):
+   ❌ "NO API KEY! Please add API key in settings"
+   ❌ "Error saving time: ..."
+   ⏭️ "Skipping system page"
+
+2. CHECK STORAGE
+   -------------
+   a. Click extension icon → "🔍 Debug"
+   b. Look at "Storage Contents"
+   c. Should see:
+      - dailyData: { "2026-06-26": { ... } }
+      - categories: { "domain::title": "Productive" }
+      - apiKey: "sk-..."
+   
+   If dailyData is EMPTY {} - extension not tracking!
+   If apiKey is MISSING - AI won't categorize!
+
+3. VERIFY TRACKING IS WORKING
+   --------------------------
+   a. Open browser console (Ctrl+Shift+J)
+   b. Visit google.com
+   c. Wait 10 seconds
+   d. Switch to another tab
+   e. You should see: "⏱️ Saving 10s for previous tab"
+   
+   If you DON'T see this - tracking is broken!
+
+4. CHECK API KEY
+   -------------
+   a. Extension icon → Settings
+   b. Is API key filled in?
+   c. Does it start with "sk-" (OpenAI)?
+   d. Try the "Test AI" button
+   
+   Should return: "✅ SUCCESS! AI returned: Productive"
+
+5. FORCE A VISIT
+   ------------
+   a. Visit leetcode.com
+   b. Stay for 10 seconds
+   c. Switch to another tab
+   d. Open extension popup
+   e. Should show time > 0
+
+COMMON ISSUES & FIXES:
+=====================
+
+ISSUE: "0h 0m" on dashboard
+FIX: 
+  - Check date selector (top of dashboard)
+  - Make sure "Today" is selected
+  - Check browser console for errors
+
+ISSUE: "⏳ Analyzing..." on all sites
+FIX:
+  - API key not set OR invalid
+  - Go to Settings → Add valid API key
+  - Check OpenAI account has credits
+
+ISSUE: No logs in console
+FIX:
+  - Extension not loaded properly
+  - Go to about:debugging → Reload extension
+  - Try reinstalling
+
+ISSUE: Data shows yesterday but not today
+FIX:
+  - Check date selector dropdown
+  - Select "Today" from dropdown
+
+MANUAL TEST:
+============
+1. Uninstall old extension
+2. Install new zip
+3. Enter API key when prompted
+4. Visit google.com
+5. Wait 15 seconds
+6. Switch tabs
+7. Open extension popup
+8. Should show: "0h 0m" → "0h 0m" → "0h 1m" (after you switch tabs)
+
+If STILL not working after all this:
+1. Open Debug page (extension icon → Debug)
+2. Click "Test AI Now"
+3. Screenshot the result
+4. Check browser console logs
+5. Share screenshots for help

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Analytics</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:320px;min-height:180px;font-family:-apple-system,sans-serif;background:#fff;color:#1f2937;padding:16px}
+body.dark{background:#1e1e1e;color:#e0e0e0}
+.btn{width:100%;padding:12px;margin:8px 0;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:scale(0.98)}
+.btn-primary{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;box-shadow:0 4px 12px rgba(102,126,234,0.3)}
+.btn-secondary{background:#f3f4f6;color:#374151;border:1px solid #e5e7eb}
+body.dark .btn-secondary{background:#2d2d2d;color:#e0e0e0;border-color:#3a3a3a}
+h3{font-size:18px;margin-bottom:16px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px}
+</style>
+</head>
+<body>
+<h3>👁️ Browsing Analytics</h3>
+<button id="d" class="btn btn-primary"><span>📊</span><span>View Dashboard</span></button>
+<button id="s" class="btn btn-secondary"><span>⚙️</span><span>Settings</span></button>
+<script src="popup.js"></script>
+</body>
+</html>
